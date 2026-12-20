@@ -1,35 +1,62 @@
 # k-num-fixed
 
-K0167 · 二进制定点 · **v0.2.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+English | [简体中文](README.zh-CN.md)
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![K >= 0.8.5](https://img.shields.io/badge/K-%3E%3D0.8.5-0f766e.svg)](https://github.com/kense-labs/klang) [![Version](https://img.shields.io/badge/version-v0.2.1-1d4ed8.svg)](CHANGELOG.md) [![E2E Coverage](https://img.shields.io/badge/E2E%20Coverage-100.00%25-16a34a.svg)](tests/e2e.k) [![TLC Verified](https://img.shields.io/badge/TLC%201.7.4-PASS%20x2-16a34a.svg)](verification/README.md)
+
+**K0167** · Pure-K **二进制定点** library (`基础库 / 精确数值`) for the [Kense K Language Ecosystem](https://github.com/kense-labs/kense/tree/main/ecosystem).
+
+## Overview
 
 两个同尺度 i64 二进制定点数相乘，0–63 个小数位。保留完整 128 位乘积，再按中点取偶或精确模式转换。越界与精度损失分别报告，不改变旧输出。不含不同尺度混算。
 
-## 架构与安装
+## Architecture
 
-公开接口与实现位于 [`num_fixed.k`](num_fixed.k)。
+- **Single-Module Facade**: [`num_fixed.k`](num_fixed.k) (`namespace num_fixed;`) provides the complete self-contained pure-K implementation.
+- **Zero Native/FFI Dependencies**: 100% pure K (`>=0.8.5`), offline-lockable via `k.kcl` + `k.lock`.
 
-在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import num_fixed;`：
+## Installation & Usage
+
+Install via the K package manager (`k >= 0.8.5`) with SemVer range resolution:
 
 ```sh
-k add kense-labs/k-num-fixed --version "^0.2.0"
+k add kense-labs/k-num-fixed --version "^0.2.1"
 k lock
 k audit
 ```
 
-## 本地验证与版本演进
+Import the root module in your K source file:
 
-[实现](num_fixed.k) · [端到端测试](tests/e2e.k) · [形式化验证与反例](verification/README.md) · [变更日志](CHANGELOG.md)
+```k
+import num_fixed;
+```
+
+See [`tests/e2e.k`](tests/e2e.k) for complete runnable end-to-end examples covering normal flows, error diagnostics, and isolated replay.
+
+## Verification & Quality Gates
+
+| Gate | Status | Evidence |
+| --- | --- | --- |
+| Pure-K Purity | **PASS** (zero FFI / foreign code) | [`num_fixed.k`](num_fixed.k) |
+| End-to-End Tests | **PASS** (**100.00%** `.k` line coverage via `clang --coverage` + `llvm-cov`) | [`tests/e2e.k`](tests/e2e.k) |
+| Formal Verification | **PASS x2** (1400 bounded observations, TLC 1.7.4 `Prefix` & `Full`, `able-to-fail`, `escape-hatches: 0`) | [`verification/README.md`](verification/README.md) |
+| Mutation Testing | **KILLED** (single-site source mutant caught with recorded counterexample) | [`verification/contract.json`](verification/contract.json) |
+| Package & SemVer | **PASS** (`k lock`, `k audit`, `k build`, `k publish --dry-run`, consumer install verified) | [`k.kcl`](k.kcl) · [`CHANGELOG.md`](CHANGELOG.md) |
+
+Run all checks locally:
 
 ```sh
 k task ci
-# 或分步执行：
-k install --locked --offline
-k test --locked --offline
-k verify
-k build --locked --offline
-k publish --dry-run
 ```
 
-验证域：十个含最小负数与大乘积的原始值两两组合、七种尺度和两种策略，用 Python Fraction 离线精确舍入判定 1400 项。端到端另测尺度越界、负中点、最大正值和独立重放。
+Verification domain: 十个含最小负数与大乘积的原始值两两组合、七种尺度和两种策略，用 Python Fraction 离线精确舍入判定 1400 项。端到端另测尺度越界、负中点、最大正值和独立重放。
 
-[设计](DESIGN.md)、[接口草案](API.md)与[验收规划](ACCEPTANCE.md)保留立项约定；版本演进遵循 [SemVer 2.0.0](https://github.com/kense-labs/kense/blob/main/ecosystem/VERSIONING.md)。
+## Versioning & Documentation
+
+This package follows [SemVer 2.0.0](https://semver.org/) and the [K Ecosystem Versioning Policy](https://github.com/kense-labs/kense/blob/main/ecosystem/VERSIONING.md).
+
+- [CHANGELOG](CHANGELOG.md) · [Architecture & Design](DESIGN.md) · [API Specification](API.md) · [Acceptance Criteria](ACCEPTANCE.md)
+
+## License
+
+Licensed under the [MIT License](LICENSE).
