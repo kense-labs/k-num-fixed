@@ -161,4 +161,15 @@ fn main() {
         let ok = if want { out.units == values[j] && out.fraction_bits == p && out.inexact == (codes[j] == 3) } else { rc == codes[j] && out.units == 9 && out.fraction_bits == 99 && !out.inexact };
         law(k, want, rc == 0, ok); k += 1;
     } j += 1; } } }
+    for i in 32 {
+        var f = num_fixed::Product { .. }; var s = num_fixed::Product { .. }; var d = num_fixed::Product { .. }; var r = num_fixed::Product { .. };
+        var iv: i64 = 0;
+        let v = i - 16;
+        let ok = num_fixed::fixed_from_int(v, 4, f) == 0
+            && num_fixed::fixed_add(f.units, 16, 4, s) == 0
+            && num_fixed::fixed_sub(s.units, 16, 4, d) == 0
+            && num_fixed::fixed_rescale(f.units, 4, 2, true, r) == 0
+            && num_fixed::fixed_to_int(r.units, 2, true, iv) == 0;
+        law(k + i, true, ok, d.units == f.units && iv == v);
+    }
 }

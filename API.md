@@ -3,8 +3,13 @@
 建议导入名为 `num_fixed`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-fixed_mul(input, options) -> Result
-fixed_diagnostic(error) -> Diagnostic
+fixed_mul(a, b, bits, exact, out) -> i64
+fixed_add(a, b, bits, out) -> i64
+fixed_sub(a, b, bits, out) -> i64
+fixed_rescale(a, from_bits, to_bits, exact, out) -> i64
+fixed_from_int(v, bits, out) -> i64
+fixed_to_int(a, bits, exact, out) -> i64
+fixed_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

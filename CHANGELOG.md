@@ -2,6 +2,14 @@
 
 All notable changes to `k-num-fixed` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- Added `fixed_add`, `fixed_sub`, `fixed_rescale`, `fixed_from_int`, and `fixed_to_int`.
+
+### Changed
+- Replaced 4x4 16-bit limb array multiplication in `fixed_mul` with a register-only 2x2 32-bit 128-bit product.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification

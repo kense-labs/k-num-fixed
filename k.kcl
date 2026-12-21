@@ -1,6 +1,6 @@
 package {
     name = "num_fixed"
-    version = "0.2.2"
+    version = "0.3.0"
     license = "MIT"
     edition = "2026"
     description = "K0167 K 二进制定点 (基础库 / 精确数值)"
