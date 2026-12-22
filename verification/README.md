@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `ec97fd258ef024d1a3ed85075289ecabaf2f61b6`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `39ac09d35c55d6fd63c0119cb1183ecb11e080e6`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为两个同尺度 i64 二进制定点数相乘，0–63 个小数位。保留完整 128 位乘积，再按中点取偶或精确模式转换。越界与精度损失分别报告，不改变旧输出。不含不同尺度混算。
-- [独立判据及枚举](model.k) 生成 1400 个观察值，期望为真的有 890 个，为假的有 510 个。
+- [独立判据及枚举](model.k) 生成 1432 个观察值，期望为真的有 922 个，为假的有 510 个。
 - 输入边界为十个含最小负数与大乘积的原始值两两组合、七种尺度和两种策略，用 Python Fraction 离线精确舍入判定 1400 项。端到端另测尺度越界、负中点、最大正值和独立重放。
-- 契约文件 SHA-256 为 `658576461b66ca3baaf1ef2ca5887a3633edaaee50badab8b432365231fd7f4d`。
+- 契约文件 SHA-256 为 `032bf281720a0cb34e8cc98c6912f0325b47b4a49d82309aa285b98e4f9814c8`。
 
 ## 结果
 
 ```text
-states: 2799 generated, 1400 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=1399 Evaluate=1399
+states: 2863 generated, 1432 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=1431 Evaluate=1431
 VERDICT: PASS
-states: 2801 generated, 1401 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=1400 Evaluate=1400
+states: 2865 generated, 1433 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=1432 Evaluate=1432
 VERDICT: PASS
 ```
 
